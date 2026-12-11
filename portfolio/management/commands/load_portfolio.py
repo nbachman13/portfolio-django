@@ -162,7 +162,14 @@ YOUR_WORDS = {
         'lessons_learned': 'An AI agent is only as useful as the tools and data it connects to.',
     },
     'ai-media': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
-    'court-commander': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
+    'court-commander': {
+        'business_problem': ('The Waco Regional Tennis Center\u2019s current app, Swish, is hard to use and '
+                             'can\u2019t change game limits or handle different rules for each division.'),
+        'role': 'I wrote the PRD from the host\u2019s needs, designed the app, and published it live on the web.',
+        'challenges': ('Building an accurate ranking system that works for any number of teams, ranking them by '
+                       'wins, then head-to-head results, then points scored.'),
+        'lessons_learned': 'A clear PRD makes building with AI faster, because the AI knows exactly what to build.',
+    },
     'learning-log': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
 }
 
