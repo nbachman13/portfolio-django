@@ -126,3 +126,6 @@ footer a:hover{color:var(--ink)}
 .wrap.sec:has(+ .learn){padding-bottom:clamp(40px,5vw,64px)}
 .skill h2{flex-basis:270px;white-space:nowrap}
 @media(max-width:600px){.skill h2{flex-basis:100%}.learn .skill{padding:22px 0}.learn .skill p{font-size:19px}}
+/* Coverflow project covers: soft grey in light mode, dark grey with light text in dark mode */
+.flink img{filter:brightness(.96)}
+@media(prefers-color-scheme:dark){.flink img{box-shadow:none;filter:invert(.88)}}
