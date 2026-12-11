@@ -1,6 +1,8 @@
-from django.shortcuts import render, get_object_or_404
+from django.contrib import messages
+from django.shortcuts import render, get_object_or_404, redirect
 from django.templatetags.static import static
 
+from .forms import ContactForm
 from .models import Project, Skill
 
 
@@ -78,5 +80,16 @@ def resume(request):
 
 
 def contact(request):
-    """The Contact page. The form gets added in Step 5."""
-    return render(request, 'portfolio/contact.html')
+    """The Contact page. Shows the form, and saves a message when it's sent."""
+    if request.method == 'POST':
+        form = ContactForm(data=request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Thanks! I’ll get back to you soon.")
+            # Redirect so refreshing the page doesn't send the message twice. The form comes back empty.
+            return redirect('portfolio:contact')
+    else:
+        form = ContactForm()
+
+    # Shows a blank form, or the filled-in form with errors under the fields that need fixing.
+    return render(request, 'portfolio/contact.html', {'form': form})

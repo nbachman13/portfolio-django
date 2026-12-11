@@ -1,0 +1,21 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<section class="view on" aria-label="Contact">
+<div class="wrap top" style="text-align:center"><h1>Chat?</h1></div>
+<div class="wrap sec">
+{# Sends a POST to this same page. csrf_token is Django's protection against forged form posts. #}
+<form class="form" method="post" action="{% url 'portfolio:contact' %}" novalidate>
+{% csrf_token %}
+<label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required maxlength="100" value="{{ form.name.value|default:'' }}"{% if form.name.errors %} aria-invalid="true" aria-describedby="e-name"{% endif %}>{% if form.name.errors %}<span class="err" id="e-name">{{ form.name.errors.0 }}</span>{% endif %}</label>
+<label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required value="{{ form.email.value|default:'' }}"{% if form.email.errors %} aria-invalid="true" aria-describedby="e-email"{% endif %}>{% if form.email.errors %}<span class="err" id="e-email">{{ form.email.errors.0 }}</span>{% endif %}</label>
+<label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" value="{{ form.phone.value|default:'' }}"{% if form.phone.errors %} aria-invalid="true" aria-describedby="e-phone"{% endif %}>{% if form.phone.errors %}<span class="err" id="e-phone">{{ form.phone.errors.0 }}</span>{% endif %}</label>
+<label for="f-msg">Message<textarea id="f-msg" name="message" required{% if form.message.errors %} aria-invalid="true" aria-describedby="e-msg"{% endif %}>{{ form.message.value|default:'' }}</textarea>{% if form.message.errors %}<span class="err" id="e-msg">{{ form.message.errors.0 }}</span>{% endif %}</label>
+<button class="btn" type="submit">Send</button>
+<p id="note" role="status">{% for message in messages %}{{ message }}{% endfor %}</p>
+</form>
+</div>
+</section>
+{% endblock %}

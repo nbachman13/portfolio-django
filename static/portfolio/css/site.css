@@ -102,3 +102,7 @@ footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 footer a{min-height:44px;display:flex;align-items:center}
 footer a:hover{color:var(--ink)}
+
+/* Added for Django: inline error under a contact form field. */
+.form .err{font-size:14px;font-weight:500;color:light-dark(#d70015,#ff6961)}
+.form [aria-invalid=true]{border-color:light-dark(#d70015,#ff6961)}
