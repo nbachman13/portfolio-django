@@ -161,7 +161,13 @@ YOUR_WORDS = {
                        'example that steered the AI toward fewer results.'),
         'lessons_learned': 'An AI agent is only as useful as the tools and data it connects to.',
     },
-    'ai-media': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
+    'ai-media': {
+        'business_problem': ('Video content used to take a full production team. I wanted to show how AI can '
+                             'make a marketing-style trailer fast and at almost no cost.'),
+        'role': 'I wrote the story, generated the scenes with AI, and edited them into a trailer in CapCut.',
+        'challenges': 'Keeping the characters and bears looking consistent from scene to scene.',
+        'lessons_learned': 'The more specific the prompt, the more consistent the AI\u2019s visuals.',
+    },
     'court-commander': {
         'business_problem': ('The Waco Regional Tennis Center\u2019s current app, Swish, is hard to use and '
                              'can\u2019t change game limits or handle different rules for each division.'),
