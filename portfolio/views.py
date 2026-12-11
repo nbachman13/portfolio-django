@@ -3,7 +3,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.templatetags.static import static
 
 from .forms import ContactForm
-from .models import Project, Skill
+from .models import LearningTopic, Project, Skill
 
 
 def cover_flow_items(projects):
@@ -73,7 +73,8 @@ def skills(request):
         names = [s.name for s in Skill.objects.filter(group=code)]
         if names:
             skill_groups.append((label, names))
-    context = {'skill_groups': skill_groups}
+    learning = LearningTopic.objects.all()
+    context = {'skill_groups': skill_groups, 'learning': learning}
     return render(request, 'portfolio/skills.html', context)
 
 

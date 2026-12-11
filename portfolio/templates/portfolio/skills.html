@@ -9,5 +9,11 @@
 {# One row per group (AI, Data, Web, Business), each with its skills as chips. #}
 {% for group, names in skill_groups %}<div class="skill"><h2>{{ group }}</h2><div class="chips">{% for name in names %}<span>{{ name }}</span>{% endfor %}</div></div>{% endfor %}
 </div>
+{% if learning %}
+<div class="wrap sec learn">
+<h2 class="sechead">Currently learning</h2>
+{% for topic in learning %}<div class="skill"><p>{{ topic.name }}</p></div>{% endfor %}
+</div>
+{% endif %}
 </section>
 {% endblock %}

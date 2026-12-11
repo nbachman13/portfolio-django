@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Project, ProjectImage, Skill, ContactMessage
+from .models import Project, ProjectImage, Skill, LearningTopic, ContactMessage
 
 
 class ProjectImageInline(admin.TabularInline):
@@ -41,6 +41,12 @@ class SkillAdmin(admin.ModelAdmin):
     list_display = ('name', 'group', 'order')
     list_editable = ('group', 'order')
     list_filter = ('group',)
+
+
+@admin.register(LearningTopic)
+class LearningTopicAdmin(admin.ModelAdmin):
+    list_display = ('name', 'order')
+    list_editable = ('order',)
 
 
 @admin.register(ContactMessage)

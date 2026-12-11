@@ -15,7 +15,7 @@ what you already typed in the admin.
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from portfolio.models import Project, Skill
+from portfolio.models import LearningTopic, Project, Skill
 
 IMG = 'portfolio/img/'
 VIDEO = 'portfolio/video/'
@@ -202,6 +202,10 @@ SKILLS = [
 ]
 
 
+# "Currently learning" topics on the Skills page, in order
+LEARNING = ['Human-computer interaction', 'Design', 'The education system']
+
+
 class Command(BaseCommand):
     help = "Load the portfolio's projects and skills (safe to run more than once)."
 
@@ -238,5 +242,11 @@ class Command(BaseCommand):
                     name=name, defaults={'group': group, 'order': order})
                 self.stdout.write(f"{'Created' if created else 'Updated'} skill: {name}")
 
+        for order, name in enumerate(LEARNING, start=1):
+            topic, created = LearningTopic.objects.update_or_create(
+                name=name, defaults={'order': order})
+            self.stdout.write(f"{'Created' if created else 'Updated'} learning topic: {name}")
+
         self.stdout.write(self.style.SUCCESS(
-            f'Done: {Project.objects.count()} projects, {Skill.objects.count()} skills.'))
+            f'Done: {Project.objects.count()} projects, {Skill.objects.count()} skills, '
+            f'{LearningTopic.objects.count()} learning topics.'))

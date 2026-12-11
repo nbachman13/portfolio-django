@@ -80,6 +80,18 @@ class ProjectImage(models.Model):
         return self.path
 
 
+class LearningTopic(models.Model):
+    """A topic in the "Currently learning" list on the Skills page."""
+    name = models.CharField(max_length=100)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['order', 'name']
+
+    def __str__(self):
+        return self.name
+
+
 class Skill(models.Model):
     """A skill shown on the Skills page."""
     GROUP_CHOICES = [
