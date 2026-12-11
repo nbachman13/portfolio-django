@@ -202,8 +202,8 @@ SKILLS = [
 ]
 
 
-# "Currently learning" topics on the Skills page, in order
-LEARNING = ['Human-computer interaction', 'Design', 'The education system']
+# "Learning more about" topics on the Skills page, in order
+LEARNING = ['The education system', 'Human-computer interaction', 'Design']
 
 
 class Command(BaseCommand):
