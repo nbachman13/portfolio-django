@@ -84,7 +84,12 @@ PROJECTS = [
         'summary': ('A Halloween movie trailer where three friends on Baylor’s campus run into '
                     'bears that escaped their on-campus enclosure.'),
         'tools_used': 'CapCut AI',
-        'key_features': [],
+        'key_features': [
+            'Original Halloween story set on Baylor\u2019s campus',
+            'Every scene generated with AI from written prompts',
+            'Detailed prompts keep characters and bears consistent',
+            'Edited into a 34-second trailer in CapCut',
+        ],
         'cover_image': IMG + 'cover-ai-media.jpg',
         # With a video, the screenshot is used as the video's poster frame.
         'screenshots': [(IMG + 'ai-media.jpg', '#000')],
