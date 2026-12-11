@@ -197,8 +197,7 @@ YOUR_WORDS = {
 SKILLS = [
     ('ai', ['n8n', 'LangChain', 'OpenAI API', 'Chatbase', 'Claude Code', 'CapCut AI']),
     ('data', ['Tableau', 'Microsoft Office', 'Data visualization & dashboards', 'ERP', 'CRM']),
-    ('business', ['Project management', 'Agile', 'Lean', 'Six Sigma', 'Supply chain operations',
-                  'Cost & price analysis']),
+    ('business', ['Project management', 'Supply chain operations', 'Cost & price analysis']),
 ]
 
 
