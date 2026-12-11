@@ -132,7 +132,16 @@ PROJECTS = [
 
 # Sections you write yourself. Fill in any of these and re-run the command.
 YOUR_WORDS = {
-    'chatbot': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
+    'chatbot': {
+        'business_problem': ('My course information was spread across separate syllabi, with no single place '
+                             'to ask questions. I wanted one place to get answers on everything important, '
+                             'from key dates to grading scales.'),
+        'role': ('I built Silly on Chatbase, uploaded my course syllabi as its knowledge base, and trained it '
+                 'to give relevant answers.'),
+        'challenges': '',
+        'lessons_learned': ('An AI is only as good as the context you give it. Without enough information, '
+                            'its answers get worse.'),
+    },
     'handyman': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
     'job-agent': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
     'ai-media': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
