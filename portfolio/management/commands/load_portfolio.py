@@ -40,7 +40,7 @@ PROJECTS = [
     },
     {
         'slug': 'handyman',
-        'title': 'Handyman Workflow',
+        'title': 'Handyman Agent Workflow',
         'tool': 'n8n agents',
         'category': 'automation',
         'summary': 'Four AI agents turn a repair request into a priced, scheduled job.',
