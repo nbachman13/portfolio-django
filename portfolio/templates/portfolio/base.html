@@ -15,7 +15,7 @@
 {# The menu highlights the page you're on, like the design does. A project's detail page highlights "Projects". #}
 {% with page=request.resolver_match.url_name %}
 <header><nav class="wrap" aria-label="Main">
-<a class="brand" href="{% url 'portfolio:index' %}">Nathan Bachman</a>
+<a class="brand" href="{% url 'portfolio:about' %}">Nathan Bachman</a>
 <div class="menu">
 <a href="{% url 'portfolio:about' %}"{% if page == 'about' %} aria-current="page"{% endif %}>About</a>
 <a href="{% url 'portfolio:projects' %}"{% if page == 'projects' or page == 'project_detail' %} aria-current="page"{% endif %}>Projects</a>
