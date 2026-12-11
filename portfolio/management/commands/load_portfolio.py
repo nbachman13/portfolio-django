@@ -193,12 +193,13 @@ YOUR_WORDS = {
     },
 }
 
-# Skills by group, in the order the design shows them
+# Skills by group, in the order the page shows them
 SKILLS = [
-    ('ai', ['n8n', 'LangChain', 'OpenAI API', 'Google AI Studio']),
-    ('data', ['Python', 'pandas', 'scikit-learn']),
-    ('web', ['Django', 'Bootstrap', 'GitHub', 'Render']),
-    ('business', ['Product management', 'Project management', 'Figma']),
+    ('ai', ['n8n', 'LangChain', 'OpenAI API', 'Chatbase', 'Claude Code', 'CapCut AI']),
+    ('web', ['Python', 'Django', 'JavaScript', 'Bootstrap', 'Git & GitHub', 'Render']),
+    ('data', ['Tableau', 'Microsoft Office', 'SharePoint', 'Data visualization & dashboards', 'ERP', 'CRM']),
+    ('business', ['Project management', 'Agile', 'Lean', 'Six Sigma', 'Supply chain operations',
+                  'Cost & price analysis']),
 ]
 
 
@@ -234,6 +235,8 @@ class Command(BaseCommand):
 
             self.stdout.write(f"{'Created' if created else 'Updated'} project: {project.title}")
 
+        # The skills list above is the full list: remove any skill not on it.
+        Skill.objects.exclude(name__in=[n for _, names in SKILLS for n in names]).delete()
         order = 0
         for group, names in SKILLS:
             for name in names:

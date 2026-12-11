@@ -67,7 +67,7 @@ def project_detail(request, slug):
 
 
 def skills(request):
-    """Show all skills, grouped as AI, Data, Web and Business (in that order)."""
+    """Show all skills, grouped as AI & Automation, Programming & Web, Data & Analytics and Business & Operations."""
     skill_groups = []
     for code, label in Skill.GROUP_CHOICES:
         names = [s.name for s in Skill.objects.filter(group=code)]

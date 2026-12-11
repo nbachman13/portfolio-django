@@ -95,10 +95,10 @@ class LearningTopic(models.Model):
 class Skill(models.Model):
     """A skill shown on the Skills page."""
     GROUP_CHOICES = [
-        ('ai', 'AI'),
-        ('data', 'Data'),
-        ('web', 'Web'),
-        ('business', 'Business'),
+        ('ai', 'AI & Automation'),
+        ('web', 'Programming & Web'),
+        ('data', 'Data & Analytics'),
+        ('business', 'Business & Operations'),
     ]
 
     group = models.CharField(max_length=20, choices=GROUP_CHOICES)
