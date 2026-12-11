@@ -123,3 +123,4 @@ footer a:hover{color:var(--ink)}
 /* Skills page: "Currently learning" section */
 .learn .sechead{margin:0 0 28px;padding:0;border:0;font-size:clamp(30px,4.5vw,44px);line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
 .learn .skill p{margin:0;font-size:24px;font-weight:600}
+.wrap.sec:has(+ .learn){padding-bottom:clamp(40px,5vw,64px)}
