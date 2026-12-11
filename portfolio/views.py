@@ -31,16 +31,33 @@ def about(request):
 
 
 def projects(request):
-    """Show all projects."""
-    project_list = Project.objects.all()
-    context = {'projects': project_list}
+    """Show all projects as a coverflow, in alphabetical order."""
+    project_list = Project.objects.order_by('title')
+    context = {'flow_items': cover_flow_items(project_list)}
     return render(request, 'portfolio/projects.html', context)
 
 
 def project_detail(request, slug):
     """Show a single project and all its details."""
     project = get_object_or_404(Project, slug=slug)
-    context = {'project': project}
+    screenshots = list(project.screenshots.all())
+
+    # Two or more screenshots become a coverflow, so the script needs their details.
+    screenshot_items = [
+        {'src': static(s.path), 'bg': s.background_color, 'alt': f'{project.title} screenshot {i}'}
+        for i, s in enumerate(screenshots, start=1)
+    ]
+
+    # The "Next" link goes to the following project in Home order, wrapping around to the first.
+    all_projects = list(Project.objects.all())
+    next_project = all_projects[(all_projects.index(project) + 1) % len(all_projects)]
+
+    context = {
+        'project': project,
+        'first_shot': screenshots[0] if screenshots else None,
+        'screenshot_items': screenshot_items,
+        'next_project': next_project,
+    }
     return render(request, 'portfolio/project_detail.html', context)
 
 

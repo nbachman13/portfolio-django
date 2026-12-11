@@ -1,0 +1,12 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Projects{% endblock %}
+
+{% block content %}
+<section class="view on" aria-label="Projects">
+<div class="wrap top" style="display:flex;flex-direction:column;gap:14px"><h1>Projects</h1><p class="sub">MIS 4357 Principles of AI</p></div>
+{# Every project, in alphabetical order, as a coverflow. #}
+<div class="wrap sec"><div class="flow on" data-flow="project-items" data-label="All projects" data-start="0"></div></div>
+{{ flow_items|json_script:"project-items" }}
+</section>
+{% endblock %}

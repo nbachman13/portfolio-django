@@ -1,0 +1,52 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+<section class="view on" aria-label="Project">
+<div class="wrap dtop">
+<a class="link" href="{% url 'portfolio:projects' %}">‹ Projects</a>
+<h1>{{ project.title }}</h1>
+<p class="sub">{{ project.summary }}</p>
+{# Each button only appears when its link is filled in. The row always stays, to keep the design's spacing. #}
+<div class="row">
+{% if project.live_url %}<a class="btn" href="{{ project.live_url }}">{{ project.live_label|default:"Open" }}</a>{% endif %}
+{% if project.github_url %}<a class="btn" href="{{ project.github_url }}">GitHub</a>{% endif %}
+</div>
+</div>
+
+{# Visual: a coverflow for 2+ screenshots, otherwise one big picture or the video. Hidden if there's nothing to show. #}
+{% if screenshot_items|length > 1 %}
+<div class="wrap" style="padding-bottom:88px">
+<div class="flow on" data-flow="shot-items" data-label="{{ project.title }} screenshots" data-start="0"></div>
+{{ screenshot_items|json_script:"shot-items" }}
+</div>
+{% elif first_shot or project.video %}
+<div class="wrap" style="padding-bottom:88px"><div class="big" style="overflow:hidden">
+{% if project.video %}
+<video src="{% static project.video %}"{% if first_shot %} poster="{% static first_shot.path %}"{% endif %} controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;display:block;background:#000"></video>
+{% else %}
+{% if project.live_url %}<a href="{{ project.live_url }}" aria-label="Ask {{ project.title }}" style="display:block;width:100%;height:100%">{% endif %}
+{# "transparent" means fill the frame (cover); any color means show the whole picture on that color (contain). #}
+<img src="{% static first_shot.path %}" alt="{{ project.title }} screenshot" style="width:100%;height:100%;object-fit:{% if first_shot.background_color == 'transparent' %}cover{% else %}contain{% endif %};display:block;background:{{ first_shot.background_color }}">
+{% if project.live_url %}</a>{% endif %}
+{% endif %}
+</div></div>
+{% endif %}
+
+{# Detail sections. Blank sections are left out. #}
+<div class="wrap sec"><div class="facts">
+{% if project.description %}<div class="fact wide"><h2>Overview</h2><p>{{ project.description|linebreaksbr }}</p></div>{% endif %}
+{% if project.tools_used %}<div class="fact wide"><h2>Tools</h2><p>{{ project.tools_used }}</p></div>{% endif %}
+{% with features=project.features_list %}{% if features %}
+<div class="fact wide"><h2>Key features</h2><ul>{% for feature in features %}<li>{{ feature }}</li>{% endfor %}</ul></div>
+{% endif %}{% endwith %}
+{% if project.business_problem %}<div class="fact"><h2>Business problem</h2><p>{{ project.business_problem|linebreaksbr }}</p></div>{% endif %}
+{% if project.role %}<div class="fact"><h2>My role</h2><p>{{ project.role|linebreaksbr }}</p></div>{% endif %}
+{% if project.challenges %}<div class="fact"><h2>Biggest challenge</h2><p>{{ project.challenges|linebreaksbr }}</p></div>{% endif %}
+{% if project.lessons_learned %}<div class="fact"><h2>What I learned</h2><p>{{ project.lessons_learned|linebreaksbr }}</p></div>{% endif %}
+</div>
+<div class="center"><a class="link" href="{{ next_project.get_absolute_url }}">Next: {{ next_project.title }} ›</a></div></div>
+</section>
+{% endblock %}
