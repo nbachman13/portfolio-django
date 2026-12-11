@@ -151,7 +151,16 @@ YOUR_WORDS = {
                        'and set up its sign-in correctly.'),
         'lessons_learned': 'Automating everyday business processes can make an impact in any industry.',
     },
-    'job-agent': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
+    'job-agent': {
+        'business_problem': ('Finding a job that matches your preferences is hard. The agent tracks salary, '
+                             'location and qualifications to find the best match for you.'),
+        'role': ('I designed the workflow, connecting an AI agent to the Adzuna job search API and a Google '
+                 'Sheet that logs every result.'),
+        'challenges': ('Searches returned zero results when my keywords were too specific, and the agent '
+                       'returned only 5 of 10 jobs. I fixed it by keeping searches short and removing an '
+                       'example that steered the AI toward fewer results.'),
+        'lessons_learned': 'An AI agent is only as useful as the tools and data it connects to.',
+    },
     'ai-media': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
     'court-commander': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
     'learning-log': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
