@@ -196,7 +196,6 @@ YOUR_WORDS = {
 # Skills by group, in the order the page shows them
 SKILLS = [
     ('ai', ['n8n', 'LangChain', 'OpenAI API', 'Chatbase', 'Claude Code', 'CapCut AI']),
-    ('web', ['Python', 'Django', 'JavaScript', 'Bootstrap', 'Git & GitHub', 'Render']),
     ('data', ['Tableau', 'Microsoft Office', 'SharePoint', 'Data visualization & dashboards', 'ERP', 'CRM']),
     ('business', ['Project management', 'Agile', 'Lean', 'Six Sigma', 'Supply chain operations',
                   'Cost & price analysis']),
