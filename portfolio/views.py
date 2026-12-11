@@ -59,6 +59,9 @@ def project_detail(request, slug):
         'first_shot': screenshots[0] if screenshots else None,
         'screenshot_items': screenshot_items,
         'next_project': next_project,
+        # How many of the four written sections are filled in. Four of them show as a 2 x 2 grid.
+        'section_count': sum(bool(x) for x in (
+            project.business_problem, project.role, project.challenges, project.lessons_learned)),
     }
     return render(request, 'portfolio/project_detail.html', context)
 

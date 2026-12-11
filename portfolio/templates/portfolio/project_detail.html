@@ -36,7 +36,7 @@
 {% endif %}
 
 {# Detail sections. Blank sections are left out. #}
-<div class="wrap sec"><div class="facts">
+<div class="wrap sec"><div class="facts{% if section_count == 4 %} two{% endif %}">
 {% if project.description %}<div class="fact wide"><h2>Overview</h2><p>{{ project.description|linebreaksbr }}</p></div>{% endif %}
 {% if project.tools_used %}<div class="fact wide"><h2>Tools</h2><p>{{ project.tools_used }}</p></div>{% endif %}
 {% with features=project.features_list %}{% if features %}
