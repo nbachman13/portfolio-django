@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nathan Bachman — AI Portfolio</title>
+<meta name="claude:search" content="A clickable preview of a personal AI portfolio website with Home, About, Projects, project detail, Skills, Resume and Contact pages. Visitors move between pages from the top menu and open each of six class projects. It has a minimal, Apple-like look: white space, large headlines, rounded image tiles and one blue accent. It is a mock-up of a student portfolio site to be built in Django.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, confident, Apple-like. IDEA: a product page where each project is the product.
+   PICTURE: large rounded screenshot tiles. COLOUR: white ground, near-black ink, one Apple-style blue.
+   TYPE: Inter, four sizes. LAYOUT: one centred column, generous air, every word earns its place. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--soft:light-dark(#f5f5f7,#1c1c1e);--line:light-dark(#e5e5ea,#2c2c2e);--acc:light-dark(#0071e3,#2997ff);--btn:#0071e3;--on-acc:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1{margin:0;font-size:clamp(44px,8vw,80px);line-height:1.03;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.sub{margin:0;font-size:clamp(19px,2.4vw,24px);line-height:1.4;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:980px;background:var(--btn);color:var(--on-acc);font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer}
+.link{color:var(--acc);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;min-height:56px;padding-block:6px}
+.brand{font-weight:700;font-size:17px;letter-spacing:-.01em;min-height:44px;display:flex;align-items:center}
+.menu{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:14px}
+.menu a{min-height:44px;display:flex;align-items:center;color:var(--ink);opacity:.8}
+.menu a:hover{opacity:1}
+.menu a[aria-current=page]{color:var(--acc);opacity:1;font-weight:600}
+</style>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="#home">Nathan Bachman</a>
+<div class="menu">
+<a href="#about" data-nav="about">About</a>
+<a href="#projects" data-nav="projects">Projects</a>
+<a href="#skills" data-nav="skills">Skills</a>
+<a href="#resume" data-nav="resume">Resume</a>
+<a href="#contact" data-nav="contact">Contact</a>
+</div>
+</nav></header>
+
+<style>
+main{min-height:70vh}
+.view{display:none;animation:in .35s ease}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{padding:clamp(88px,14vw,160px) 24px clamp(64px,9vw,112px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.top{padding-top:clamp(64px,10vw,120px);padding-bottom:56px}
+.sec{padding-bottom:clamp(88px,11vw,140px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:48px 32px}
+.tile{display:flex;flex-direction:column;gap:14px}
+.shot{width:100%;aspect-ratio:4/3;background:var(--soft);border-radius:24px;display:grid;place-items:center;color:var(--mute);font-size:14px;transition:transform .3s ease}
+.tile:hover .shot{transform:scale(1.015)}
+.tile b{font-size:20px;font-weight:600;display:block}
+.tile span{font-size:15px;color:var(--mute)}
+.tile .cap{padding:0 4px}
+.center{display:flex;justify-content:center;margin-top:48px}
+</style>
+<main>
+
+<section class="view" id="v-home" aria-label="Home">
+<div class="hero">
+<p class="sub">Six projects by Nathan Bachman, Baylor MIS ’27.</p>
+</div>
+<div class="wrap sec">
+<div class="flow on" id="home-flow"></div>
+<div class="center"><a class="link" href="#projects">All projects ›</a></div>
+</div>
+</section>
+
+<section class="view" id="v-projects" aria-label="Projects">
+<div class="wrap top" style="display:flex;flex-direction:column;gap:14px"><h1>Projects</h1><p class="sub">MIS 4357 Principles of AI</p></div>
+<div class="wrap sec"><div class="flow on" id="proj-flow"></div></div>
+</section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:44px 40px}
+.fact{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:8px}
+.fact h2{margin:0;font-size:14px;font-weight:600;color:var(--mute)}
+.fact p{margin:0;font-size:21px;line-height:1.35;font-weight:500}
+.fact p.todo{color:var(--mute);font-weight:400;font-style:italic}
+.fact.wide{grid-column:1/-1}
+.fact ul{margin:4px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.fact li{background:var(--soft);border-radius:16px;padding:18px 20px;font-size:18px;line-height:1.4;font-weight:500}
+.big{width:100%;aspect-ratio:16/9;background:var(--soft);border-radius:28px;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.flow{display:none;flex-direction:column;align-items:center;gap:8px}
+.flow.on{display:flex}
+.ftrack{position:relative;width:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 0 96px;perspective:1600px;scrollbar-width:none;outline:none}
+.ftrack::-webkit-scrollbar{display:none}
+.ftrack::before,.ftrack::after{content:'';flex:0 0 22%}
+.ftrack:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:20px}
+.fitem{flex:0 0 56%;scroll-snap-align:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .45s;cursor:pointer}
+.fitem+.fitem{margin-left:24px}
+.fitem img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#000;border-radius:18px;display:block;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);-webkit-box-reflect:below 6px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
+.fctl{display:flex;align-items:center;gap:14px}
+.fbtn{width:30px;height:30px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font:inherit;font-size:17px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.fdots{display:flex}
+.fcap{margin:0;min-height:52px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.fcap b{font-size:20px;font-weight:600}
+.fcap span{font-size:15px;color:var(--mute)}
+.flink{display:block;border-radius:18px}
+.fph{width:100%;aspect-ratio:16/10;border-radius:18px;background:var(--soft);display:grid;place-items:center;color:var(--mute);font-size:15px}
+.fdots button{width:24px;height:44px;border:0;padding:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.fdots button::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--line)}
+.fdots button[aria-current=true]::after{background:var(--acc)}
+@media(max-width:600px){.ftrack{padding:20px 0 72px}.ftrack::before,.ftrack::after{flex-basis:10%}.fitem{flex-basis:80%}.fitem+.fitem{margin-left:16px}}
+.dtop{padding-top:clamp(40px,6vw,72px);padding-bottom:48px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.row{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin-top:6px}
+</style>
+<section class="view" id="v-project" aria-label="Project">
+<div class="wrap dtop">
+<a class="link" href="#projects">‹ Projects</a>
+<h1 id="p-title"></h1>
+<p class="sub" id="p-sum"></p>
+<div class="row" id="p-row"><a class="btn" id="p-live" href="#">Ask Silly</a><a class="btn" id="p-gh" href="https://github.com/">GitHub</a></div>
+</div>
+<div class="wrap" id="p-media" style="padding-bottom:88px"><div class="big" id="p-shot"></div><div class="flow" id="p-flow"></div></div>
+<div class="wrap sec"><div class="facts" id="p-facts"></div>
+<div class="center"><a class="link" id="p-next" href="#projects"></a></div></div>
+</section>
+
+<style>
+.about{display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,72px);align-items:center;padding-top:clamp(64px,10vw,120px)}
+.photo{flex:1 1 300px;max-width:440px;aspect-ratio:4/5;background:var(--soft);border-radius:28px;overflow:hidden;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.about .txt{flex:999 1 420px;display:flex;flex-direction:column;gap:36px}
+</style>
+<section class="view" id="v-about" aria-label="About">
+<div class="wrap about sec">
+<div class="photo"><img src="img/headshot.jpg" alt="Nathan Bachman" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></div>
+<div class="txt">
+<div style="display:flex;flex-direction:column;gap:14px"><h1>Hi, I’m Nathan.</h1></div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="fact"><h2>Baylor University</h2><p>MIS + Leadership Studies · 2027</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.skill{display:flex;flex-wrap:wrap;gap:14px 40px;padding:30px 0;border-top:1px solid var(--line);align-items:center}
+.skill h2{flex:0 0 150px;margin:0;font-size:24px;font-weight:600}
+.chips{flex:1 1 380px;display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:var(--soft);padding:10px 18px;border-radius:980px;font-size:16px;font-weight:500}
+</style>
+<section class="view" id="v-skills" aria-label="Skills">
+<div class="wrap top"><h1>Skills</h1></div>
+<div class="wrap sec" id="skills-list"></div>
+</section>
+
+<style>
+.rtop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.cv{max-width:820px;display:flex;flex-direction:column}
+.cv .lead{margin:0 0 56px;font-size:21px;line-height:1.5;color:var(--mute)}
+.cv h2{margin:0;padding:22px 0 6px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mute)}
+.cv .item{padding:18px 0 30px;display:flex;flex-direction:column;gap:4px}
+.cv .hd{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;align-items:baseline}
+.cv .hd b{font-size:21px;font-weight:600}
+.cv .hd time{font-size:15px;color:var(--mute);white-space:nowrap}
+.cv .role{font-size:16px;color:var(--mute)}
+.cv ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.55}
+</style>
+<section class="view" id="v-resume" aria-label="Resume">
+<div class="wrap top rtop"><h1>Resume</h1></div>
+<div class="wrap sec"><div class="cv">
+<h2>Education</h2>
+<div class="item">
+<div class="hd"><b>Baylor University – Waco, Texas</b><time>Expected May 2027</time></div>
+<span class="role">Bachelor of Business Administration</span>
+<ul>
+<li>Majors in Management Information Systems and Management | Minor in Leadership Studies</li>
+<li>Student Government Senator | McBride Center for International Business Ambassador | Baylor ASCM</li>
+</ul>
+</div>
+
+<h2>Experience</h2>
+<div class="item">
+<div class="hd"><b>Lockheed Martin – Rotary and Mission Systems</b><time>Summer 2026</time></div>
+<span class="role">Supply Chain Operations Intern — Stratford, CT</span>
+<ul>
+<li>Tracked supplier on-time delivery and parts readiness against production schedules, defining and monitoring metrics to flag risks and keep program milestones on track.</li>
+<li>Partnered with a strategic sourcing team on make-or-buy decisions and supplier cost and price analysis, evaluating pricing competitiveness to support sourcing decisions and control program costs.</li>
+<li>Collaborated cross-functionally with engineering, procurement, finance, and program management teams to align supply chain activities with production schedules and aircraft delivery.</li>
+<li>Built data visualizations and dashboards to track key supply chain metrics, surfacing trends and communicating insights to stakeholders for data-driven decision-making.</li>
+<li>Led a multi-disciplinary intern team that built the UNSPSC Validator Tool, translating defined product requirements and success criteria into a working internal AI solution for procurement data quality.</li>
+</ul>
+</div>
+<div class="item">
+<div class="hd"><b>Sewell Automotive Companies – Audi McKinney</b><time>Summer 2025</time></div>
+<span class="role">Sales and Service Intern</span>
+<ul>
+<li>Partnered with sales and service teams to streamline customer-facing workflows, improving throughput and the luxury client experience.</li>
+</ul>
+</div>
+<div class="item">
+<div class="hd"><b>D1 Training – DFW Area</b><time>May 2024 – May 2025</time></div>
+<span class="role">Sales and Facility Operations / Performance Coach</span>
+<ul>
+<li>Drove sales, marketing, and business development initiatives, building partnerships with local businesses and growing an active client base.</li>
+</ul>
+</div>
+
+<h2>Additional experience</h2>
+<div class="item">
+<ul>
+<li>Completed Python and System Design coursework, building foundations in data workflows, APIs, and technical concepts relevant to AI/ML-enabled products and the product development lifecycle.</li>
+<li>Applied Agile, Lean, and Six Sigma methodologies in coursework to analyze operational processes, define requirements, and prioritize improvements using user-centered thinking.</li>
+<li>Proficient in Microsoft Office, SharePoint, Tableau, ERP, and CRM platforms; skilled at analyzing data and communicating insights through clear visualizations.</li>
+<li>Alpha Tau Omega Cuts for Cancer Chairman (2024) — Redesigned philanthropy processes and outreach to drive a 400% YoY increase in funds raised.</li>
+<li>International Business Seminars Study Abroad — South Africa (Jan 2025).</li>
+</ul>
+</div>
+</div></div>
+</section>
+
+<style>
+.form{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.form label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.form input,.form textarea{font:inherit;font-size:17px;color:var(--ink);padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.form textarea{resize:vertical;min-height:150px}
+.form .btn{align-self:center}
+#note{text-align:center;color:var(--mute);font-size:15px;margin:0;min-height:1.5em}
+</style>
+<section class="view" id="v-contact" aria-label="Contact">
+<div class="wrap top" style="text-align:center"><h1>Chat?</h1></div>
+<div class="wrap sec">
+<form class="form" id="form" novalidate>
+<label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+<label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+<label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+<label for="f-msg">Message<textarea id="f-msg" name="message" required></textarea></label>
+<button class="btn" type="submit">Send</button>
+<p id="note" role="status"></p>
+</form>
+</div>
+</section>
+
+</main>
+
+<style>
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+footer a{min-height:44px;display:flex;align-items:center}
+footer a:hover{color:var(--ink)}
+</style>
+<footer><div class="wrap">
+<a href="https://www.linkedin.com/in/nathan-bachman/">LinkedIn</a>
+<a href="https://github.com/nbachman13">GitHub</a>
+<a href="#contact">Email</a>
+</div></footer>
+
+<script>
+{
+const TODO = 'Add one line.';
+const P = [
+ {id:'chatbot', t:'AI Chatbot', tool:'Chatbase', noGit:true, img:'img/silly.jpg', live:'https://www.chatbase.co/mIaZBLYTFHuQPqeIPspQH/help', shot:'Screenshot', sum:'Silly is a chatbot that answers any question about my class syllabi.',
+  f:{Tools:'Chatbase', 'Key features':['Clear role and purpose set in its system prompt','Answers facts only from its own knowledge','A fixed reply when it doesn’t know, instead of guessing']}},
+ {id:'handyman', t:'Handyman Workflow', tool:'n8n agents', noGit:true, img:'img/handyman.jpg', fit:'contain', bg:'#1f1f1f', imgs:[{src:'img/handyman.jpg', bg:'#1f1f1f'}, {src:'img/handyman-form.jpg', bg:'#fbfcfe'}, {src:'img/handyman-email.jpg', bg:'#fff'}], shot:'Workflow screenshot', sum:'Four AI agents turn a repair request into a priced, scheduled job.',
+  f:{Tools:'n8n · OpenAI · Gmail · Docker', 'Key features':['Intake agent structures the customer’s request','Pricing agent adds travel fees by ZIP code and a rush surcharge','Scheduling agent offers three open times','Communications agent emails the quote through Gmail']}},
+ {id:'job-agent', t:'Job Search Agent', tool:'LangChain', noGit:true, img:'img/job-agent.jpg', fit:'contain', bg:'#171717', live:'https://docs.google.com/spreadsheets/d/1m92ShqypkKkZThFpOpo_76r_Bf9c7_vmQ3py0QHDTl0/edit?usp=sharing', liveLabel:'View', shot:'Screenshot', sum:'Finds and tracks live job listings according to a user’s career goals.',
+  f:{Tools:'Python · LangChain · OpenAI · Adzuna API · Google Sheets', 'Key features':['Searches Adzuna from plain-English requests','Returns up to 10 structured listings','Logs jobs to Google Sheets without duplicates','Remembers the conversation; every prompt logged']}},
+ {id:'ai-media', t:'AI Media Project', tool:'CapCut AI', noGit:true, img:'img/ai-media.jpg', video:'video/ai-media.mp4', shot:'Media', sum:'A Halloween movie trailer where three friends on Baylor’s campus run into bears that escaped their on-campus enclosure.', f:{Tools:'CapCut AI'}},
+ {id:'court-commander', t:'Court Command', live:'https://courtcommand-django-projectii.onrender.com', liveLabel:'Open Court Command', img:'img/court-commander.jpg', fit:'contain', bg:'#000', gh:'https://github.com/nbachman13/courtcommand-django-project', tool:'Pickleball tournament web app', shot:'Screenshot', sum:'A pickleball tournament and league app for the Waco Regional Tennis Center.',
+  f:{Tools:'Claude Code · Django · Next.js · TypeScript · Tailwind · Prisma', 'Key features':['Guided setup for levels and divisions','A join code for every division','Auto-scheduling across 8 courts, with every limit editable','Live scores, standings and hot streaks']}},
+ {id:'learning-log', t:'Learning Log', tool:'Django', noGit:true, live:'https://learninglog-s2sr.onrender.com', liveLabel:'Open Learning Log', shot:'Screenshot', sum:'A Django web app where each user keeps a private log of the topics they\u2019re learning and notes on each one.',
+  f:{Tools:'Python \u00b7 Django \u00b7 Bootstrap \u00b7 Render \u00b7 VS Code', 'Key features':['Sign up, log in and log out with user accounts','Create topics and add dated entries to each','Each user sees only their own topics','Deployed live on Render']}}
+];
+const ORDER = ['Tools','Key features','Problem','My role','Biggest challenge','What I learned'];
+const S = [['AI',['n8n','LangChain','OpenAI API','Google AI Studio']],['Data',['Python','pandas','scikit-learn']],['Web',['Django','Bootstrap','GitHub','Render']],['Business',['Product management','Project management','Figma']]];
+
+const flows = new Set();
+function makeFlow(root, items, label, start = 0) {
+  const ph = it => `<div class="fph">${it.alt}</div>`;
+  root.innerHTML = `<div class="ftrack" tabindex="0" role="region" aria-label="${label}">${items.map((it, i) => `<div class="fitem" data-i="${i}">${it.href ? `<a class="flink" href="${it.href}" tabindex="-1">` : ''}${it.src ? `<img src="${it.src}" alt="${it.alt}" loading="lazy" style="background:${it.bg || '#000'}">` : ph(it)}${it.href ? '</a>' : ''}</div>`).join('')}</div>${items.some(it => it.cap) ? '<p class="fcap" aria-live="polite"></p>' : ''}<div class="fctl"><button class="fbtn" type="button" aria-label="Previous" data-go="-1">‹</button><div class="fdots">${items.map((it, i) => `<button type="button" aria-label="${it.alt}" data-dot="${i}"></button>`).join('')}</div><button class="fbtn" type="button" aria-label="Next" data-go="1">›</button></div>`;
+  const track = root.querySelector('.ftrack'), els = [...root.querySelectorAll('.fitem')], dots = [...root.querySelectorAll('[data-dot]')], cap = root.querySelector('.fcap');
+  const f = { cur: start, raf: 0, root };
+  f.layout = () => {
+    f.raf = 0;
+    if (!root.isConnected || !els.length || !track.clientWidth) return;
+    const step = els.length > 1 ? els[1].offsetLeft - els[0].offsetLeft : els[0].offsetWidth;
+    const mid = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    els.forEach((el, i) => {
+      const off = (el.offsetLeft + el.offsetWidth / 2 - mid) / step;
+      const a = Math.max(-1.5, Math.min(1.5, off));
+      el.style.zIndex = String(100 - Math.round(Math.abs(off) * 10));
+      if (Math.abs(off) < bd) { bd = Math.abs(off); best = i; }
+    });
+    f.cur = best;
+    dots.forEach((d, i) => d.setAttribute('aria-current', String(i === best)));
+    els.forEach((el, i) => { const l = el.querySelector('a'); if (l) l.tabIndex = i === best ? 0 : -1; });
+    if (cap && items[best].cap) cap.innerHTML = items[best].cap;
+  };
+  f.go = (i, smooth = true) => {
+    const el = els[Math.max(0, Math.min(els.length - 1, i))];
+    track.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2, behavior: smooth ? 'smooth' : 'auto' });
+  };
+  const tick = () => { if (!f.raf) f.raf = requestAnimationFrame(f.layout); };
+  f.tick = tick;
+  track.addEventListener('scroll', tick, { passive: true });
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); f.go(f.cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); f.go(f.cur - 1); }
+  });
+  root.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]');
+    if (g) return f.go(f.cur + Number(g.dataset.go));
+    const d = e.target.closest('[data-dot]');
+    if (d) return f.go(Number(d.dataset.dot));
+    const it = e.target.closest('.fitem');
+    if (it && Number(it.dataset.i) !== f.cur) { e.preventDefault(); f.go(Number(it.dataset.i)); }
+  });
+  flows.forEach(o => { if (o.root === root) flows.delete(o); });
+  flows.add(f);
+  f.reset = () => requestAnimationFrame(() => { f.go(start, false); f.layout(); });
+  f.reset();
+  return f;
+}
+window.addEventListener('resize', () => flows.forEach(f => f.tick()));
+const pic = p => p.img ? `<img src="${p.img}" alt="${p.t} screenshot" style="width:100%;height:100%;object-fit:${p.fit || 'cover'};display:block;background:${p.bg || 'transparent'}">` : p.shot;
+const tile = p => `<a class="tile" href="#project-${p.id}"><div class="shot" style="overflow:hidden">${pic(p)}</div><div class="cap"><b>${p.t}</b><span>${p.tool}</span></div></a>`;
+document.querySelectorAll('[data-tiles]').forEach(g => {
+  const n = +g.dataset.tiles;
+  const list = n === 3 ? [P[1], P[2], P[5]] : P;
+  g.innerHTML = list.map(tile).join('');
+});
+document.getElementById('skills-list').innerHTML = S.map(([h, xs]) =>
+  `<div class="skill"><h2>${h}</h2><div class="chips">${xs.map(x => `<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const flowItemsFor = () => P.map(p => ({ src: `img/cover-${p.id}.jpg?v=3`, bg: '#fff', alt: p.t, href: '#project-' + p.id }));
+const homeFlow = makeFlow(document.getElementById('home-flow'), flowItemsFor(), 'Projects', 1);
+const projFlow = makeFlow(document.getElementById('proj-flow'), flowItemsFor().sort((a, b) => a.alt.localeCompare(b.alt)), 'All projects', 0);
+const views = ['home','about','projects','skills','resume','contact'];
+function show() {
+  let h = (location.hash || '#home').slice(1);
+  let key = h, proj = null;
+  if (h.startsWith('project-')) { proj = P.find(p => 'project-' + p.id === h); key = proj ? 'project' : 'projects'; }
+  if (!proj && !views.includes(key)) key = 'home';
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + key));
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    const cur = a.dataset.nav === key || (key === 'project' && a.dataset.nav === 'projects');
+    cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  });
+  if (proj) {
+    document.getElementById('p-title').textContent = proj.t;
+    const lv = document.getElementById('p-live');
+    lv.style.display = proj.live ? '' : 'none';
+    if (proj.live) { lv.href = proj.live; lv.textContent = proj.liveLabel || 'Ask Silly'; }
+    const gh = document.getElementById('p-gh');
+    gh.style.display = proj.noGit ? 'none' : '';
+    gh.href = proj.gh || 'https://github.com/';
+    const s = document.getElementById('p-sum');
+    s.textContent = proj.sum;
+    const ps = document.getElementById('p-shot');
+    ps.style.overflow = 'hidden';
+    const fl = document.getElementById('p-flow');
+    const many = proj.imgs && proj.imgs.length > 1;
+    ps.style.display = many || !(proj.img || proj.video) ? 'none' : '';
+    document.getElementById('p-media').style.display = many || proj.img || proj.video ? '' : 'none';
+    fl.classList.toggle('on', !!many);
+    if (many) makeFlow(fl, proj.imgs.map((x, i) => ({ ...(typeof x === 'string' ? { src: x } : x), alt: `${proj.t} screenshot ${i + 1}` })), `${proj.t} screenshots`); else fl.innerHTML = '';
+    ps.innerHTML = proj.video ? `<video src="${proj.video}" poster="${proj.img}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;display:block;background:#000"></video>` : proj.live ? `<a href="${proj.live}" aria-label="Ask ${proj.t}" style="display:block;width:100%;height:100%">${pic(proj)}</a>` : pic(proj);
+    document.getElementById('p-facts').innerHTML = ORDER.filter(k => proj.f[k]).map(k => {
+      const v = proj.f[k];
+      if (Array.isArray(v)) return `<div class="fact wide"><h2>${k}</h2><ul>${v.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+      return `<div class="fact${k === 'Tools' ? ' wide' : ''}"><h2>${k}</h2><p${v ? '' : ' class="todo"'}>${v || TODO}</p></div>`;
+    }).join('');
+    const nx = P[(P.indexOf(proj) + 1) % P.length];
+    const n = document.getElementById('p-next');
+    n.href = '#project-' + nx.id; n.textContent = 'Next: ' + nx.t + ' ›';
+  }
+  document.title = (proj ? proj.t : key === 'home' ? 'AI Portfolio' : key[0].toUpperCase() + key.slice(1)) + ' — Nathan Bachman';
+  if (key === 'home') homeFlow.reset();
+  if (key === 'projects') projFlow.reset();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', show);
+show();
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, note = document.getElementById('note');
+  if (!f.checkValidity()) { note.textContent = 'Please fill in every field.'; return; }
+  note.textContent = 'Preview only: sending works once this runs on Django.';
+});
+}
+</script>
+</body>
+</html>
