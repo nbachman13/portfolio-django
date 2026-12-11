@@ -1,0 +1,18 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="view on" aria-label="About">
+<div class="wrap about sec">
+<div class="photo"><img src="{% static 'portfolio/img/headshot.jpg' %}" alt="Nathan Bachman" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit"></div>
+<div class="txt">
+<div style="display:flex;flex-direction:column;gap:14px"><h1>Hi, I’m Nathan.</h1></div>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="fact"><h2>Baylor University</h2><p>MIS + Leadership Studies · 2027</p></div>
+</div>
+</div>
+</div>
+</section>
+{% endblock %}

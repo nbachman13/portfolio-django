@@ -1,0 +1,13 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Skills{% endblock %}
+
+{% block content %}
+<section class="view on" aria-label="Skills">
+<div class="wrap top"><h1>Skills</h1></div>
+<div class="wrap sec">
+{# One row per group (AI, Data, Web, Business), each with its skills as chips. #}
+{% for group, names in skill_groups %}<div class="skill"><h2>{{ group }}</h2><div class="chips">{% for name in names %}<span>{{ name }}</span>{% endfor %}</div></div>{% endfor %}
+</div>
+</section>
+{% endblock %}

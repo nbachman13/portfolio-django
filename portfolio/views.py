@@ -62,9 +62,13 @@ def project_detail(request, slug):
 
 
 def skills(request):
-    """Show all skills, grouped by category."""
-    skill_list = Skill.objects.all()
-    context = {'skills': skill_list}
+    """Show all skills, grouped as AI, Data, Web and Business (in that order)."""
+    skill_groups = []
+    for code, label in Skill.GROUP_CHOICES:
+        names = [s.name for s in Skill.objects.filter(group=code)]
+        if names:
+            skill_groups.append((label, names))
+    context = {'skill_groups': skill_groups}
     return render(request, 'portfolio/skills.html', context)
 
 
