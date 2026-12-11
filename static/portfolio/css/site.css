@@ -110,3 +110,8 @@ footer a:hover{color:var(--ink)}
 /* Resume: centre the column on the page, with the "Resume" title lined up above it. */
 .cv{margin-inline:auto}
 .wrap.rtop{max-width:868px}
+
+/* Key features: every card the same height, and an even number of cards shows as an even grid (4 cards = 2 x 2) instead of 3 + 1. */
+.fact ul{grid-auto-rows:1fr}
+.fact ul.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.fact ul.even{grid-template-columns:1fr}}

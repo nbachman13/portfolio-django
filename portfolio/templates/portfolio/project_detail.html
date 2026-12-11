@@ -40,7 +40,7 @@
 {% if project.description %}<div class="fact wide"><h2>Overview</h2><p>{{ project.description|linebreaksbr }}</p></div>{% endif %}
 {% if project.tools_used %}<div class="fact wide"><h2>Tools</h2><p>{{ project.tools_used }}</p></div>{% endif %}
 {% with features=project.features_list %}{% if features %}
-<div class="fact wide"><h2>Key features</h2><ul>{% for feature in features %}<li>{{ feature }}</li>{% endfor %}</ul></div>
+<div class="fact wide"><h2>Key features</h2><ul{% if features|length|divisibleby:2 %} class="even"{% endif %}>{% for feature in features %}<li>{{ feature }}</li>{% endfor %}</ul></div>
 {% endif %}{% endwith %}
 {% if project.business_problem %}<div class="fact"><h2>Business problem</h2><p>{{ project.business_problem|linebreaksbr }}</p></div>{% endif %}
 {% if project.role %}<div class="fact"><h2>My role</h2><p>{{ project.role|linebreaksbr }}</p></div>{% endif %}
