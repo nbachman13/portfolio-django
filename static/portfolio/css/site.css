@@ -106,3 +106,7 @@ footer a:hover{color:var(--ink)}
 /* Added for Django: inline error under a contact form field. */
 .form .err{font-size:14px;font-weight:500;color:light-dark(#d70015,#ff6961)}
 .form [aria-invalid=true]{border-color:light-dark(#d70015,#ff6961)}
+
+/* Resume: centre the column on the page, with the "Resume" title lined up above it. */
+.cv{margin-inline:auto}
+.wrap.rtop{max-width:868px}
