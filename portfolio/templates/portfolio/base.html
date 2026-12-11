@@ -1,0 +1,41 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AI Portfolio{% endblock %} — Nathan Bachman</title>
+<meta name="description" content="AI portfolio of Nathan Bachman, Baylor MIS '27: six projects built for MIS 4357 Principles of AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}">
+</head>
+<body>
+
+{# The menu highlights the page you're on, like the design does. A project's detail page highlights "Projects". #}
+{% with page=request.resolver_match.url_name %}
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="{% url 'portfolio:index' %}">Nathan Bachman</a>
+<div class="menu">
+<a href="{% url 'portfolio:about' %}"{% if page == 'about' %} aria-current="page"{% endif %}>About</a>
+<a href="{% url 'portfolio:projects' %}"{% if page == 'projects' or page == 'project_detail' %} aria-current="page"{% endif %}>Projects</a>
+<a href="{% url 'portfolio:skills' %}"{% if page == 'skills' %} aria-current="page"{% endif %}>Skills</a>
+<a href="{% url 'portfolio:resume' %}"{% if page == 'resume' %} aria-current="page"{% endif %}>Resume</a>
+<a href="{% url 'portfolio:contact' %}"{% if page == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+</div>
+</nav></header>
+{% endwith %}
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer><div class="wrap">
+<a href="https://www.linkedin.com/in/nathan-bachman/">LinkedIn</a>
+<a href="https://github.com/nbachman13">GitHub</a>
+<a href="{% url 'portfolio:contact' %}">Email</a>
+</div></footer>
+
+<script src="{% static 'portfolio/js/coverflow.js' %}" defer></script>
+</body>
+</html>

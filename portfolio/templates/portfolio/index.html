@@ -1,0 +1,15 @@
+{% extends 'portfolio/base.html' %}
+
+{% block content %}
+<section class="view on" aria-label="Home">
+<div class="hero">
+<p class="sub">Six projects by Nathan Bachman, Baylor MIS ’27.</p>
+</div>
+<div class="wrap sec">
+{# The coverflow script fills this in from the project list below, starting on the second project like the design. #}
+<div class="flow on" data-flow="home-items" data-label="Projects" data-start="1"></div>
+{{ flow_items|json_script:"home-items" }}
+<div class="center"><a class="link" href="{% url 'portfolio:projects' %}">All projects ›</a></div>
+</div>
+</section>
+{% endblock %}
