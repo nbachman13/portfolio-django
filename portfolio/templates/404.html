@@ -1,0 +1,14 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Page not found{% endblock %}
+
+{% block content %}
+{# Shown on the live site (DEBUG off) for any address that doesn't exist. #}
+<section class="view on" aria-label="Page not found">
+<div class="hero">
+<h1>Page not found.</h1>
+<p class="sub">That page doesn’t exist.</p>
+<a class="link" href="{% url 'portfolio:index' %}">Back to Home ›</a>
+</div>
+</section>
+{% endblock %}
