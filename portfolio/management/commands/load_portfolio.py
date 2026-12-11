@@ -170,7 +170,16 @@ YOUR_WORDS = {
                        'wins, then head-to-head results, then points scored.'),
         'lessons_learned': 'A clear PRD makes building with AI faster, because the AI knows exactly what to build.',
     },
-    'learning-log': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
+    'learning-log': {
+        'business_problem': ('Learners need one private place to track the topics they\u2019re studying and '
+                             'their notes on each.'),
+        'role': ('I built the app in Django following my professor\u2019s lectures, added user accounts so each '
+                 'person sees only their own topics, and deployed it live on Render.'),
+        'challenges': ('My newer version of Django didn\u2019t match the one in the lectures, so logout and forms '
+                       'broke, and a tester couldn\u2019t add entries on the live site. I tracked down each '
+                       'difference and fixed it.'),
+        'lessons_learned': 'Real users find problems that testing on my own doesn\u2019t.',
+    },
 }
 
 # Skills by group, in the order the design shows them
