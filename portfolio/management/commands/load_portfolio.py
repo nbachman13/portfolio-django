@@ -142,7 +142,15 @@ YOUR_WORDS = {
         'lessons_learned': ('An AI is only as good as the context you give it. Without enough information, '
                             'its answers get worse.'),
     },
-    'handyman': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
+    'handyman': {
+        'business_problem': ('Small handyman businesses spend hours reading requests, pricing jobs, finding open '
+                             'times and writing emails, time they could spend on paid work.'),
+        'role': ('I designed the workflow: a customer request form that feeds four AI agents for intake, '
+                 'pricing, scheduling and communications, ending with a quote email sent through Gmail.'),
+        'challenges': ('Connecting the APIs. Gmail kept rejecting the workflow until I enabled the Gmail API '
+                       'and set up its sign-in correctly.'),
+        'lessons_learned': 'Automating everyday business processes can make an impact in any industry.',
+    },
     'job-agent': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
     'ai-media': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
     'court-commander': {'business_problem': '', 'role': '', 'challenges': '', 'lessons_learned': ''},
